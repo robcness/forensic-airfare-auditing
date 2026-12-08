@@ -17,9 +17,9 @@ Annual exposure = annual ticket volume × affected-ticket percentage ÷ 100 × a
 
 Cumulative exposure = annual exposure × lookback years.
 
-Default example: 50 tickets per year, 35% affected, CAD 75 average markup, 3 years. Annual exposure: CAD 1,312.50; cumulative exposure: CAD 3,937.50 (dashboard displays rounded whole dollars).
+Default example: 500 tickets per year, 35% affected, CAD 75 average markup, 3 years. Annual exposure: CAD 13,125; cumulative exposure: CAD 39,375.
 
-Current production ticket volume: 50–25,000, default 50, slider and button increments of 10, direct entry in individual tickets. The archived Version 2.0 retains its original 500-ticket minimum and default.
+Current production ticket volume: 50–25,000, default 500, slider and button increments of 10, direct entry in individual tickets. The archived Version 2.0 retains its original 500-ticket minimum and default.
 
 The calculator is a scenario model, not a transaction audit or determination of recoverable damages.
 
