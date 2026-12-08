@@ -24,3 +24,8 @@ The calculator is a scenario model, not a transaction audit or determination of 
 ## GitHub Pages
 
 Deploy from the main branch, / (root), under Settings → Pages.
+
+## Layout versions
+
+- Current: compact native SVG Comet Dial, adapted from the supplied React Bits CometDial design (no React or Motion runtime required). Percentage adjustments use 1-point increments.
+- [Original layout (v1)](https://github.com/robcness/forensic-airfare-auditing/tree/v1-original-layout): preserved branch containing the original slider-based application.
