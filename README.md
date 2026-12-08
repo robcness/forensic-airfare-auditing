@@ -16,7 +16,9 @@ A standalone, browser-based scenario model for potential unexplained airfare mar
 - Toggle between Single scenario and Scenario comparison; Base case, annual ticket volume and lookback synchronize both ways.
 - Conservative and aggressive assumptions default to −20/+25 percentage points and −/+ CAD 50 markup relative to the Base case, bounded by the valid ranges. Alternative edits update their relative offsets; reset restores the defaults.
 - Exposure spread = highest minus lowest cumulative scenario; exposure multiple = aggressive / conservative (N/A when conservative exposure is zero).
-- Sensitivity heatmap samples the minimum, conservative, base, aggressive and maximum values on each axis (duplicate samples removed). Each cell gives cumulative exposure in CAD. The Base cell is explicitly marked and outlined; all five cell text/background pairs have measured contrast above 4.5:1. This does not constitute a full accessibility audit.
+- Sensitivity heatmap samples the minimum, conservative, base, aggressive and maximum values on each axis (duplicate samples removed). Each cell gives cumulative exposure in CAD and can be selected to adopt its rate and markup as the Base case. A first selection captures the original four assumptions and alternative offsets; Reset to original Base restores that snapshot even after multiple selections. During exploration the initial grid axes are retained, with the current Base values included.
+- Nine solid teal-to-gold bands are anchored to the current Base exposure. Dark navy text has measured contrast of at least 6.86:1 on all nine backgrounds. Gold denotes exposure at or above Base, not confirmed loss. This is a colour-contrast check, not a full accessibility audit.
+- The Scenario Comparison ticket control matches the single-scenario slider, including ten-ticket increments, direct entry and accelerated hold buttons.
 - All calculations remain local to the browser. Scenario comparison can be printed or saved as PDF.
 
 ## Calculation
