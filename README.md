@@ -27,5 +27,7 @@ Deploy from the main branch, / (root), under Settings → Pages.
 
 ## Layout versions
 
-- Current: compact native SVG Comet Dial, adapted from the supplied React Bits CometDial design (no React or Motion runtime required). Percentage adjustments use 1-point increments.
+- [Version 2.0 — Enhanced Interactive Dashboard](https://github.com/robcness/forensic-airfare-auditing/tree/v2.0-enhanced-interactive-dashboard): preserved baseline with a native SVG Comet Dial, harmonized KPI typography, directly editable assumptions, matching slider tracks and active colours, and progressive press-and-hold controls. Ticket volume: 500–25,000 in increments of 10; affected percentage: 0–100 in increments of 1 percentage point; average markup: CAD 5–250 in increments of CAD 5. Direct entry supports individual tickets and whole Canadian dollars.
 - [Original layout (v1)](https://github.com/robcness/forensic-airfare-auditing/tree/v1-original-layout): preserved branch containing the original slider-based application.
+
+The `main` branch remains the GitHub Pages deployment source. Version branches are preserved reference snapshots; future enhancements should be made separately.
