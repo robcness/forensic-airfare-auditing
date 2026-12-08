@@ -11,6 +11,14 @@ A standalone, browser-based scenario model for potential unexplained airfare mar
 - One-, two-, three- and five-year lookback periods.
 - Annual and cumulative exposure, copy summary, print and reset.
 
+## Version 2.1 — Scenario Comparison & Sensitivity Analysis
+
+- Toggle between Single scenario and Scenario comparison; Base case, annual ticket volume and lookback synchronize both ways.
+- Conservative and aggressive assumptions default to −20/+25 percentage points and −/+ CAD 50 markup relative to the Base case, bounded by the valid ranges. Alternative edits update their relative offsets; reset restores the defaults.
+- Exposure spread = highest minus lowest cumulative scenario; exposure multiple = aggressive / conservative (N/A when conservative exposure is zero).
+- Sensitivity heatmap samples the minimum, conservative, base, aggressive and maximum values on each axis (duplicate samples removed). Each cell gives cumulative exposure in CAD. The Base cell is explicitly marked and outlined; all five cell text/background pairs have measured contrast above 4.5:1. This does not constitute a full accessibility audit.
+- All calculations remain local to the browser. Scenario comparison can be printed or saved as PDF.
+
 ## Calculation
 
 Annual exposure = annual ticket volume × affected-ticket percentage ÷ 100 × average unexplained markup.
@@ -28,6 +36,8 @@ The calculator is a scenario model, not a transaction audit or determination of 
 Deploy from the main branch, / (root), under Settings → Pages.
 
 ## Layout versions
+
+- [Version 2.0.1 — Ticket range refinement](https://github.com/robcness/forensic-airfare-auditing/tree/v2.0.1-ticket-range): preserved pre-scenario dashboard, including the 50-ticket minimum and 500-ticket default.
 
 - [Version 2.0 — Enhanced Interactive Dashboard](https://github.com/robcness/forensic-airfare-auditing/tree/v2.0-enhanced-interactive-dashboard): preserved baseline with a native SVG Comet Dial, harmonized KPI typography, directly editable assumptions, matching slider tracks and active colours, and progressive press-and-hold controls. Ticket volume: 500–25,000 in increments of 10; affected percentage: 0–100 in increments of 1 percentage point; average markup: CAD 5–250 in increments of CAD 5. Direct entry supports individual tickets and whole Canadian dollars.
 - [Original layout (v1)](https://github.com/robcness/forensic-airfare-auditing/tree/v1-original-layout): preserved branch containing the original slider-based application.
