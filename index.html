@@ -7,6 +7,14 @@
 <title>Forensic Airfare Auditing | Financial Exposure Calculator</title>
 <style>
 :root{color-scheme:light;--navy:#142342;--ink:#18263b;--muted:#566579;--line:#dce4eb;--teal:#007d79;--pale:#eff8f7;--amber:#98600e;--amber-bg:#fff8e9;--bg:#f3f6f9;--white:#fff}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}header{background:var(--navy);color:white;padding:42px 24px 36px}header .inner,main,footer{max-width:1040px;margin:auto}.eyebrow{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;font-weight:750;color:#9ee1d9;margin:0 0 9px}h1{font-size:clamp(1.9rem,4.4vw,2.8rem);line-height:1.12;margin:0 0 12px;letter-spacing:-.035em}header p:last-child{margin:0;color:#d4dfef;max-width:690px}main{padding:24px 20px 40px}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}.card{background:white;border:1px solid var(--line);border-radius:14px;padding:25px;box-shadow:0 3px 12px #14234206}h2{font-size:1.18rem;margin:0 0 5px;letter-spacing:-.02em}.sub{font-size:.88rem;color:var(--muted);margin:0 0 22px}.field{padding:16px 0;border-top:1px solid var(--line)}.field-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px;font-size:.91rem;font-weight:650}.field-head output{color:var(--teal);font-size:1.06rem;font-variant-numeric:tabular-nums;white-space:nowrap}input[type=range]{width:100%;accent-color:var(--teal);height:22px;margin:0;cursor:pointer}.ends{display:flex;justify-content:space-between;font-size:.75rem;color:var(--muted)}fieldset{padding:16px 0 0;border:0;border-top:1px solid var(--line);margin:0;min-width:0}legend{font-size:.91rem;font-weight:650;padding:0;float:left;width:100%;margin-bottom:12px}.years{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;clear:both}.years label{position:relative;text-align:center;cursor:pointer}.years input{position:absolute;opacity:0;width:1px;height:1px}.years span{display:block;border:1px solid var(--line);border-radius:7px;padding:9px 4px;font-size:.84rem;font-weight:600}.years input:checked+span{background:var(--teal);color:white;border-color:var(--teal)}.years input:focus-visible+span{outline:3px solid #5faddc;outline-offset:2px}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}button{border:1px solid var(--line);background:white;color:var(--ink);padding:10px 13px;border-radius:8px;font:600 .86rem/1.2 inherit;cursor:pointer;font-family:inherit;font-size:.86rem;font-weight:650}button.primary{background:var(--teal);color:white;border-color:var(--teal)}button:hover{filter:brightness(.95)}button:focus-visible,input:focus-visible{outline:3px solid #5faddc;outline-offset:3px}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:16px 0 21px}.metric small,.total small{display:block;color:var(--muted);font-size:.79rem;font-weight:600}.metric strong{display:block;font-size:clamp(1.25rem,3vw,1.8rem);letter-spacing:-.045em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.total{border:1px solid #ecd9b1;background:var(--amber-bg);border-radius:10px;padding:18px}.total strong{display:block;color:var(--amber);font-size:clamp(1.8rem,4vw,2.65rem);line-height:1.25;letter-spacing:-.05em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.total p{margin:3px 0 0;font-size:.78rem;color:#765720}.chart{margin-top:23px}.chart h3{font-size:.86rem;margin:0 0 15px}.bar-row{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(86px,auto);gap:9px;align-items:center;margin:11px 0;font-size:.75rem;color:var(--muted);font-variant-numeric:tabular-nums}.track{height:13px;background:#eef1f4;border-radius:4px;overflow:hidden}.bar{height:100%;background:var(--teal);border-radius:4px;transition:width .15s ease}.bar-value{text-align:right;color:var(--ink);font-weight:650}.note{margin:20px 0 0;color:var(--muted);font-size:.8rem;border-top:1px solid var(--line);padding-top:15px}.method{margin-top:20px}.formula{background:var(--pale);border-left:3px solid var(--teal);padding:13px 15px;font-size:.88rem;overflow-wrap:anywhere}.method p{font-size:.87rem;color:var(--muted);margin:10px 0 0}footer{padding:0 20px 28px;font-size:.75rem;color:var(--muted)}.status{min-height:1.3em;font-size:.8rem;color:var(--teal);margin:10px 0 0}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}@media(max-width:720px){.layout{grid-template-columns:1fr}header{padding:30px 20px}main{padding:16px 13px 30px}.card{padding:19px}.bar-row{gap:7px}}@media(prefers-reduced-motion:reduce){.bar{transition:none}}@media print{body{background:#fff}header{background:#fff;color:var(--ink);padding:12px 0}header p:last-child,.eyebrow{color:var(--ink)}main{padding:0}.layout{grid-template-columns:1fr 1fr}.card{box-shadow:none;break-inside:avoid}.actions,.status,input[type=range],.ends{display:none}footer{padding:12px 0}.bar,.total{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+/* Comet Dial: native SVG adaptation of the supplied React Bits interaction design. */
+.dial-field{display:grid;grid-template-columns:minmax(0,1fr) 132px;align-items:center;gap:10px;padding:5px 0}
+.dial-description .field-head{margin:0 0 5px;line-height:1.3}.dial-description p{font-size:.75rem;color:var(--muted);margin:2px 0}.dial-buttons{display:flex;gap:6px;margin-top:8px}.dial-buttons button{padding:2px 11px;font-size:1.1rem;line-height:1.3;min-height:30px;min-width:34px}
+.dial-wrap{width:132px;height:132px;justify-self:end;position:relative}
+#comet-dial{display:block;width:100%;height:100%;cursor:grab;touch-action:none;user-select:none;overflow:visible;border-radius:50%}#comet-dial[data-dragging]{cursor:grabbing}#comet-dial:focus-visible{outline:3px solid #5faddc;outline-offset:2px}
+.dial-track,.dial-lit,.dial-comet path{fill:none;stroke-linecap:round}.dial-track{stroke:var(--line);stroke-width:6}.dial-lit{stroke:var(--teal);stroke-width:6;opacity:.8}.dial-comet path{stroke:var(--teal)}#dial-head{fill:var(--teal)}.dial-number{fill:var(--navy);font-size:40px;font-weight:650;letter-spacing:-1.5px;font-variant-numeric:tabular-nums;pointer-events:none}.dial-end{fill:var(--muted);font-size:12px;pointer-events:none}
+@media(max-width:350px){.dial-field{grid-template-columns:minmax(0,1fr) 112px}.dial-wrap{width:112px;height:112px}}@media print{.dial-buttons,.dial-hint{display:none}.dial-wrap{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 </style>
 </head>
 <body>
@@ -15,7 +23,7 @@
 <div class="layout">
 <section class="card" aria-labelledby="inputs-title"><h2 id="inputs-title">Audit assumptions</h2><p class="sub">Adjust the parameters to model a corporate travel program. All amounts in CAD.</p>
 <div class="field"><div class="field-head"><label for="tickets">Annual air ticket volume</label><output id="tickets-out" for="tickets">500</output></div><input id="tickets" type="range" min="500" max="50000" step="500" value="500"><div class="ends"><span>500</span><span>50,000</span></div></div>
-<div class="field"><div class="field-head"><label for="affected">Percentage of affected tickets</label><output id="affected-out" for="affected">35%</output></div><input id="affected" type="range" min="0" max="100" step="5" value="35"><div class="ends"><span>0%</span><span>100%</span></div></div>
+<div class="field dial-field"><div class="dial-description"><div class="field-head" id="affected-label">Percentage of affected tickets</div><p>Drag the teal marker or tap the arc.</p><p class="dial-hint">Arrow keys adjust by 1%.</p><div class="dial-buttons"><button type="button" id="dial-minus" aria-label="Decrease affected ticket percentage">−</button><button type="button" id="dial-plus" aria-label="Increase affected ticket percentage">+</button></div></div><div class="dial-wrap"><input id="affected" type="hidden" value="35"><svg id="comet-dial" viewBox="0 0 200 200" role="slider" tabindex="0" aria-labelledby="affected-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="35" aria-valuetext="35 percent"><path id="dial-track" class="dial-track"/><path id="dial-lit" class="dial-lit"/><g id="dial-comet" class="dial-comet"></g><circle id="dial-head" r="8"/><text x="100" y="111" text-anchor="middle" class="dial-number" id="affected-out" aria-hidden="true">35%</text><text x="43" y="177" text-anchor="middle" class="dial-end" aria-hidden="true">0%</text><text x="157" y="177" text-anchor="middle" class="dial-end" aria-hidden="true">100%</text></svg></div></div>
 <div class="field"><div class="field-head"><label for="markup">Average unexplained markup</label><output id="markup-out" for="markup">$75</output></div><input id="markup" type="range" min="5" max="250" step="5" value="75"><div class="ends"><span>$5</span><span>$250</span></div></div>
 <fieldset><legend>Audit lookback period</legend><div class="years"><label><input type="radio" name="years" value="1"><span>1 year</span></label><label><input type="radio" name="years" value="2"><span>2 years</span></label><label><input type="radio" name="years" value="3" checked><span>3 years</span></label><label><input type="radio" name="years" value="5"><span>5 years</span></label></div></fieldset>
 <div class="actions"><button type="button" class="primary" id="copy">Copy summary</button><button type="button" id="print">Print / Save PDF</button><button type="button" id="reset">Reset</button></div><p class="status" id="status" role="status"></p>
@@ -39,6 +47,52 @@ document.querySelectorAll('input[name="years"]').forEach(el=>el.addEventListener
 $('reset').addEventListener('click',()=>{$('tickets').value=500;$('affected').value=35;$('markup').value=75;document.querySelector('input[name="years"][value="3"]').checked=true;update();$('status').textContent='Assumptions reset.';});
 $('print').addEventListener('click',()=>window.print());
 $('copy').addEventListener('click',async()=>{const {tickets,affected,markup,years}=getInputs();const r=calculate(tickets,affected,markup,years);const summary=['Forensic Airfare Auditing — Financial Exposure Calculator (CAD)','Annual tickets: '+count.format(tickets),'Affected ticket rate: '+affected+'%','Average unexplained markup: '+money(markup),'Lookback: '+years+' year(s)','Estimated annual affected tickets: '+count.format(r.affectedTickets),'Estimated annual exposure: '+money(r.annual),'Estimated cumulative exposure: '+money(r.cumulative),'Illustrative estimates only; not confirmed recoverable damages.'].join('\n');try{if(!navigator.clipboard)throw Error('Clipboard unavailable');await navigator.clipboard.writeText(summary);$('status').textContent='Summary copied.';}catch{const temp=document.createElement('textarea');temp.value=summary;temp.setAttribute('aria-label','Summary to copy');$('status').replaceChildren(document.createTextNode('Copy the summary manually: '),temp);temp.style.width='100%';temp.rows=8;temp.focus();temp.select();}});
+
+// Native Comet Dial. The exact selected value is committed immediately;
+// spring motion affects only the arc and bead, never the monetary calculation.
+(function initCometDial(){
+ const svg=$('comet-dial'),input=$('affected'),head=$('dial-head'),lit=$('dial-lit');
+ const start=135,sweep=270,end=start+sweep,R=80,K=12;
+ const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const point=a=>[100+R*Math.cos(a*Math.PI/180),100+R*Math.sin(a*Math.PI/180)];
+ const arc=(a,b)=>{const [x,y]=point(a),[u,v]=point(b);return 'M '+x+' '+y+' A '+R+' '+R+' 0 '+(b-a>180?1:0)+' 1 '+u+' '+v;};
+ $('dial-track').setAttribute('d',arc(start,end));
+ const trails=Array.from({length:K},()=>{const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.style.opacity='0';$('dial-comet').append(p);return p;});
+ let target=Number(input.value),reading=target,velocity=0,raf=0,last=0,grip=null;
+ function paint(){
+   const angle=start+clamp(reading,0,100)/100*sweep;
+   lit.setAttribute('d',angle>start+.01?arc(start,angle):'');
+   const [x,y]=point(angle);head.setAttribute('cx',x);head.setAttribute('cy',y);
+   const speed=reduced.matches?0:clamp(Math.abs(velocity)/350,0,1),dir=velocity>=0?1:-1,seg=speed*100/K;
+   trails.forEach((p,j)=>{const a=clamp(dir>0?angle-(j+1)*seg:angle+j*seg,start,end),b=clamp(dir>0?angle-j*seg:angle+(j+1)*seg,start,end),w=1-j/K;
+    p.style.opacity=seg>.01&&b-a>.01?String(w*speed):'0';if(b-a>.01)p.setAttribute('d',arc(a,b));p.setAttribute('stroke-width',6+6.5*w*speed);});
+ }
+ function frame(now){
+   const dt=Math.min(.032,Math.max(.001,(now-last)/1000));last=now;
+   if(reduced.matches){reading=target;velocity=0;}else{velocity+=(350*(target-reading)-28*velocity)*dt;reading+=velocity*dt;}
+   if(Math.abs(reading-target)<.015&&Math.abs(velocity)<.1){reading=target;velocity=0;raf=0;paint();return;}
+   paint();raf=requestAnimationFrame(frame);
+ }
+ function sync(){
+   target=clamp(Number(input.value),0,100);
+   svg.setAttribute('aria-valuenow',target);svg.setAttribute('aria-valuetext',target+' percent');
+   if(reduced.matches){if(raf)cancelAnimationFrame(raf);raf=0;reading=target;velocity=0;paint();}
+   else if(!raf){last=performance.now();raf=requestAnimationFrame(frame);}
+ }
+ function select(n){input.value=String(clamp(Math.round(n),0,100));input.dispatchEvent(new Event('input',{bubbles:true}));}
+ function coords(e){const b=svg.getBoundingClientRect();return [(e.clientX-b.left)/b.width*200-100,(e.clientY-b.top)/b.height*200-100];}
+ function angleValue(x,y){const rel=(Math.atan2(y,x)*180/Math.PI-start+720)%360;if(rel>sweep){return grip&&grip.side!==null?grip.side:rel<(360+sweep)/2?100:0;}if(grip)grip.side=rel>sweep/2?100:0;return rel/sweep*100;}
+ svg.addEventListener('pointerdown',e=>{if(grip||e.button!==0)return;const [x,y]=coords(e);if(Math.hypot(x,y)<44)return;e.preventDefault();grip={id:e.pointerId,side:null};svg.setPointerCapture(e.pointerId);svg.focus({preventScroll:true});svg.setAttribute('data-dragging','');select(angleValue(x,y));});
+ svg.addEventListener('pointermove',e=>{if(!grip||grip.id!==e.pointerId)return;const [x,y]=coords(e);if(Math.hypot(x,y)>=32)select(angleValue(x,y));});
+ function release(e){if(!grip||grip.id!==e.pointerId)return;grip=null;svg.removeAttribute('data-dragging');if(svg.hasPointerCapture(e.pointerId))svg.releasePointerCapture(e.pointerId);}
+ ['pointerup','pointercancel','lostpointercapture'].forEach(name=>svg.addEventListener(name,release));
+ svg.addEventListener('keydown',e=>{let n=Number(input.value),step=e.shiftKey?10:1;switch(e.key){case 'ArrowUp':case 'ArrowRight':n+=step;break;case 'ArrowDown':case 'ArrowLeft':n-=step;break;case 'PageUp':n+=10;break;case 'PageDown':n-=10;break;case 'Home':n=0;break;case 'End':n=100;break;default:return;}e.preventDefault();select(n);});
+ $('dial-minus').addEventListener('click',()=>select(Number(input.value)-1));
+ $('dial-plus').addEventListener('click',()=>select(Number(input.value)+1));
+ input.addEventListener('input',sync);$('reset').addEventListener('click',sync);
+ paint();sync();
+})();
 update();
 </script>
 </body></html>
