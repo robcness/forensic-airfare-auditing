@@ -16,6 +16,11 @@
 .dial-track,.dial-lit,.dial-comet path{fill:none;stroke-linecap:round}.dial-track{stroke:var(--line);stroke-width:6}.dial-lit{stroke:var(--teal);stroke-width:6;opacity:.8}.dial-comet path{stroke:var(--teal)}#dial-head{fill:var(--teal)}.dial-number{fill:var(--teal);font-size:40px;font-weight:650;letter-spacing:-1.5px;font-variant-numeric:tabular-nums;pointer-events:none}.dial-end{fill:var(--muted);font-size:12px;pointer-events:none}
 @media(max-width:350px){.dial-field{grid-template-columns:minmax(0,1fr) 112px}.dial-wrap{width:112px;height:112px}}@media print{.dial-buttons,.dial-hint{display:none}.dial-wrap{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 @media(max-width:350px){.field-head output{font-size:1.4rem}}
+
+/* Align assumption readouts on the Comet Dial's vertical centreline. */
+#inputs-title ~ .field:not(.dial-field) .field-head{display:grid;grid-template-columns:minmax(0,1fr) 132px;gap:10px;align-items:center}
+#inputs-title ~ .field:not(.dial-field) .field-head output{justify-self:stretch;text-align:center;color:var(--teal);font-size:26.4px;font-weight:650;line-height:1.2;letter-spacing:-.99px;font-variant-numeric:tabular-nums}
+@media(max-width:350px){#inputs-title ~ .field:not(.dial-field) .field-head{grid-template-columns:minmax(0,1fr) 112px}#inputs-title ~ .field:not(.dial-field) .field-head output{font-size:22.4px;letter-spacing:-.84px}}
 </style>
 </head>
 <body>
