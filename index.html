@@ -48,7 +48,7 @@ section[aria-labelledby="inputs-title"] .field{position:relative}
 .dial-description{width:calc(var(--readout-axis) - var(--dial-size)/2 - 10px);min-height:var(--dial-size);display:flex;flex-direction:column;justify-content:center}
 .dial-wrap{position:absolute;left:var(--readout-axis);top:50%;transform:translate(-50%,-50%);width:var(--dial-size);height:var(--dial-size)}
 .dial-entry{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:baseline;justify-content:center;color:var(--teal);font-size:26.4px;font-weight:650;line-height:1.2;letter-spacing:-.99px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.dial-entry input{color:inherit;font:inherit;letter-spacing:inherit;border:0;border-bottom:1px dashed var(--teal);padding:0;background:transparent;text-align:right;width:2ch;min-width:1ch;max-width:3ch;outline-offset:2px;border-radius:2px}
+.dial-entry input{color:inherit;font:inherit;letter-spacing:inherit;border:0;border-bottom:0;padding:0;background:transparent;text-align:right;width:2ch;min-width:1ch;max-width:3ch;outline-offset:2px;border-radius:2px}
 .dial-entry span{pointer-events:none}
 .print-percent{visibility:hidden}
 .dial-buttons button{touch-action:none;user-select:none;-webkit-user-select:none}
@@ -68,6 +68,12 @@ section[aria-labelledby="inputs-title"]{--readout-axis:min(max(calc(62.5% + .875
  #inputs-title ~ .dial-field{min-height:calc(var(--dial-size) + 54px)}
 }
 @container (max-width:310px){.dial-description{width:100%}}
+
+/* Editable readouts retain the same typography and common vertical axis. */
+#inputs-title ~ .field:not(.dial-field) .field-head .value-entry{position:absolute;left:var(--readout-axis);transform:translateX(-50%);width:116px;max-width:calc(100% - var(--readout-axis) + 48px);padding:0;border:0;background:transparent;text-align:center;color:var(--teal);font-family:inherit;font-size:26.4px;font-weight:650;line-height:1.2;letter-spacing:-.99px;font-variant-numeric:tabular-nums;cursor:text}
+.dial-entry input{border:0;cursor:text}
+@media(max-width:350px){#inputs-title ~ .field:not(.dial-field) .field-head .value-entry{font-size:22.4px;letter-spacing:-.84px;width:100px}}
+@media print{.value-entry{outline:none!important}}
 </style>
 </head>
 <body>
@@ -75,9 +81,9 @@ section[aria-labelledby="inputs-title"]{--readout-axis:min(max(calc(62.5% + .875
 <main>
 <div class="layout">
 <section class="card" aria-labelledby="inputs-title"><h2 id="inputs-title">Audit assumptions</h2><p class="sub">Adjust the parameters to model a corporate travel program. All amounts in CAD.</p>
-<div class="field"><div class="field-head"><label for="tickets">Annual air ticket volume</label><output id="tickets-out" for="tickets">500</output></div><input id="tickets" type="range" min="500" max="50000" step="500" value="500"><div class="ends"><span>500</span><span>50,000</span></div></div>
+<div class="field"><div class="field-head"><label for="tickets">Annual air ticket volume</label><input class="value-entry" id="tickets-out" type="text" inputmode="numeric" autocomplete="off" aria-label="Annual air ticket volume, 500 to 50,000" value="500"></div><input id="tickets" type="range" min="500" max="50000" step="1" data-slider-step="500" value="500"><div class="ends"><span>500</span><span>50,000</span></div></div>
 <div class="field dial-field"><div class="dial-description"><div class="field-head" id="affected-label">Percentage of affected tickets</div><p class="dial-instruction">Drag the teal marker or tap the arc.</p><p class="dial-hint">Type a value, or hold +/− to adjust.</p><div class="dial-buttons"><button type="button" id="dial-minus" aria-label="Decrease affected ticket percentage">−</button><button type="button" id="dial-plus" aria-label="Increase affected ticket percentage">+</button></div></div><div class="dial-wrap"><input id="affected" type="hidden" value="35"><svg id="comet-dial" viewBox="0 0 200 200" role="slider" tabindex="0" aria-labelledby="affected-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="35" aria-valuetext="35 percent"><path id="dial-track" class="dial-track"/><path id="dial-lit" class="dial-lit"/><g id="dial-comet" class="dial-comet"></g><circle id="dial-head" r="8"/><text x="100" y="111" text-anchor="middle" class="dial-number print-percent" id="affected-out" aria-hidden="true">35%</text><text x="43" y="177" text-anchor="middle" class="dial-end" aria-hidden="true">0%</text><text x="157" y="177" text-anchor="middle" class="dial-end" aria-hidden="true">100%</text></svg><div class="dial-entry"><input id="affected-entry" type="text" inputmode="numeric" autocomplete="off" maxlength="4" value="35" aria-label="Type affected ticket percentage from 0 to 100"><span aria-hidden="true">%</span></div></div></div>
-<div class="field"><div class="field-head"><label for="markup">Average unexplained markup</label><output id="markup-out" for="markup">$75</output></div><input id="markup" type="range" min="5" max="250" step="5" value="75"><div class="ends"><span>$5</span><span>$250</span></div></div>
+<div class="field"><div class="field-head"><label for="markup">Average unexplained markup</label><input class="value-entry" id="markup-out" type="text" inputmode="numeric" autocomplete="off" aria-label="Average unexplained markup in Canadian dollars, 5 to 250" value="$75"></div><input id="markup" type="range" min="5" max="250" step="1" data-slider-step="5" value="75"><div class="ends"><span>$5</span><span>$250</span></div></div>
 <fieldset><legend>Audit lookback period</legend><div class="years"><label><input type="radio" name="years" value="1"><span>1 year</span></label><label><input type="radio" name="years" value="2"><span>2 years</span></label><label><input type="radio" name="years" value="3" checked><span>3 years</span></label><label><input type="radio" name="years" value="5"><span>5 years</span></label></div></fieldset>
 <div class="actions"><button type="button" class="primary" id="copy">Copy summary</button><button type="button" id="print">Print / Save PDF</button><button type="button" id="reset">Reset</button></div><p class="status" id="status" role="status"></p>
 </section>
@@ -94,8 +100,23 @@ const count=new Intl.NumberFormat('en-CA',{maximumFractionDigits:0});
 const money=n=>currency.format(n);
 function calculate(tickets,affected,markup,years){const affectedTickets=tickets*affected/100;const annual=affectedTickets*markup;return {affectedTickets,annual,cumulative:annual*years};}
 function getInputs(){return {tickets:Number($('tickets').value),affected:Number($('affected').value),markup:Number($('markup').value),years:Number(document.querySelector('input[name="years"]:checked').value)};}
-function update(){const {tickets,affected,markup,years}=getInputs();const r=calculate(tickets,affected,markup,years);$('tickets-out').textContent=count.format(tickets);$('affected-out').textContent=affected+'%';$('markup-out').textContent=money(markup);$('tickets').setAttribute('aria-valuetext',count.format(tickets)+' tickets');$('affected').setAttribute('aria-valuetext',affected+' percent');$('markup').setAttribute('aria-valuetext',money(markup)+' Canadian dollars');$('affected-tickets').textContent=count.format(r.affectedTickets);$('annual').textContent=money(r.annual);$('cumulative').textContent=money(r.cumulative);$('period').textContent=years+'-year audit lookback · CAD';const bars=$('bars');bars.replaceChildren();for(let i=1;i<=years;i++){const row=document.createElement('div');row.className='bar-row';const label=document.createElement('span');label.textContent='Year '+i;const track=document.createElement('div');track.className='track';track.setAttribute('aria-hidden','true');const bar=document.createElement('div');bar.className='bar';bar.style.width=(r.cumulative===0?0:i/years*100)+'%';track.append(bar);const value=document.createElement('span');value.className='bar-value';value.textContent=money(r.annual*i);row.append(label,track,value);bars.append(row);}return r;}
+function update(){const {tickets,affected,markup,years}=getInputs();const r=calculate(tickets,affected,markup,years);if(document.activeElement!==$('tickets-out'))$('tickets-out').value=count.format(tickets);$('affected-out').textContent=affected+'%';if(document.activeElement!==$('markup-out'))$('markup-out').value=money(markup);$('tickets').setAttribute('aria-valuetext',count.format(tickets)+' tickets');$('affected').setAttribute('aria-valuetext',affected+' percent');$('markup').setAttribute('aria-valuetext',money(markup)+' Canadian dollars');$('affected-tickets').textContent=count.format(r.affectedTickets);$('annual').textContent=money(r.annual);$('cumulative').textContent=money(r.cumulative);$('period').textContent=years+'-year audit lookback · CAD';const bars=$('bars');bars.replaceChildren();for(let i=1;i<=years;i++){const row=document.createElement('div');row.className='bar-row';const label=document.createElement('span');label.textContent='Year '+i;const track=document.createElement('div');track.className='track';track.setAttribute('aria-hidden','true');const bar=document.createElement('div');bar.className='bar';bar.style.width=(r.cumulative===0?0:i/years*100)+'%';track.append(bar);const value=document.createElement('span');value.className='bar-value';value.textContent=money(r.annual*i);row.append(label,track,value);bars.append(row);}return r;}
 for(const id of ['tickets','affected','markup'])$(id).addEventListener('input',()=>{$('status').textContent='';update();});
+function parseWhole(raw){const cleaned=raw.trim().replace(/[$,\s]/g,'');return /^\d+$/.test(cleaned)?Number(cleaned):null;}
+function bindValueEntry(id,format){
+ const slider=$(id),field=$(id+'-out'),min=Number(slider.min),max=Number(slider.max),step=Number(slider.dataset.sliderStep);
+ const bound=n=>Math.min(max,Math.max(min,n));
+ let previous=Number(slider.value);
+ function commit(n){slider.value=String(bound(n));$('status').textContent='';update();}
+ field.addEventListener('focus',()=>{previous=Number(slider.value);field.value=String(previous);field.select();});
+ field.addEventListener('input',()=>{const n=parseWhole(field.value);if(n!==null&&n>=min&&n<=max)commit(n);});
+ field.addEventListener('blur',()=>{const n=parseWhole(field.value);if(n!==null)commit(n);field.value=format(Number(slider.value));});
+ field.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();field.blur();}else if(e.key==='Escape'){e.preventDefault();field.value=String(previous);field.blur();}});
+ // Keep the original coarse slider increments for dragging and keyboard input.
+ slider.addEventListener('input',()=>{const n=Number(slider.value);slider.value=String(bound(min+Math.round((n-min)/step)*step));update();});
+ slider.addEventListener('keydown',e=>{const n=Number(slider.value);let next;switch(e.key){case 'ArrowLeft':case 'ArrowDown':next=n-step;break;case 'ArrowRight':case 'ArrowUp':next=n+step;break;case 'PageUp':next=n+step*10;break;case 'PageDown':next=n-step*10;break;case 'Home':next=min;break;case 'End':next=max;break;default:return;}e.preventDefault();commit(next);});
+}
+bindValueEntry('tickets',n=>count.format(n));bindValueEntry('markup',money);
 document.querySelectorAll('input[name="years"]').forEach(el=>el.addEventListener('change',()=>{$('status').textContent='';update();}));
 $('reset').addEventListener('click',()=>{$('tickets').value=500;$('affected').value=35;$('markup').value=75;document.querySelector('input[name="years"][value="3"]').checked=true;update();$('status').textContent='Assumptions reset.';});
 $('print').addEventListener('click',()=>window.print());
