@@ -94,6 +94,14 @@ input[type=range]:active{--control-color:var(--teal-active)}
 .dial-end{font-size:20px;font-weight:700;fill:var(--ink)}
 @container (max-width:310px){#dial-head{r:14.28px}.dial-end{font-size:21px}}
 @media(max-width:350px){#dial-head{r:14.28px}.dial-end{font-size:21px}}
+
+/* Match the dial's button styling at either end of the straight sliders. */
+.range-controls{display:grid;grid-template-columns:34px minmax(0,1fr) 34px;column-gap:9px;align-items:start}
+.range-center{min-width:0;padding-top:4px}
+.range-center input[type=range]{display:block}
+.range-controls button{padding:2px 11px;font-size:1.1rem;line-height:1.3;min-height:30px;min-width:34px;touch-action:none;user-select:none;-webkit-user-select:none}
+.range-controls[data-holding] input[type=range]{--control-color:var(--teal-active)}
+@media print{.range-controls{display:none}}
 </style>
 </head>
 <body>
@@ -101,9 +109,9 @@ input[type=range]:active{--control-color:var(--teal-active)}
 <main>
 <div class="layout">
 <section class="card" aria-labelledby="inputs-title"><h2 id="inputs-title">Audit assumptions</h2><p class="sub">Adjust the parameters to model a corporate travel program. All amounts in CAD.</p>
-<div class="field"><div class="field-head"><label for="tickets">Annual air ticket volume</label><input class="value-entry" id="tickets-out" type="text" inputmode="numeric" autocomplete="off" aria-label="Annual air ticket volume, 500 to 50,000" value="500"></div><input id="tickets" type="range" min="500" max="50000" step="1" data-slider-step="500" value="500"><div class="ends"><span>500</span><span>50,000</span></div></div>
-<div class="field dial-field"><div class="dial-description"><div class="field-head" id="affected-label">Percentage of affected tickets</div><p class="dial-instruction">Drag the teal marker or tap the arc.</p><p class="dial-hint">Type a value, or hold +/− to adjust.</p><div class="dial-buttons"><button type="button" id="dial-minus" aria-label="Decrease affected ticket percentage">−</button><button type="button" id="dial-plus" aria-label="Increase affected ticket percentage">+</button></div></div><div class="dial-wrap"><input id="affected" type="hidden" value="35"><svg id="comet-dial" viewBox="0 0 200 200" role="slider" tabindex="0" aria-labelledby="affected-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="35" aria-valuetext="35 percent"><path id="dial-track" class="dial-track"/><path id="dial-lit" class="dial-lit"/><g id="dial-comet" class="dial-comet"></g><circle id="dial-head" r="8"/><text x="100" y="111" text-anchor="middle" class="dial-number print-percent" id="affected-out" aria-hidden="true">35%</text><text x="28" y="179" text-anchor="middle" class="dial-end" aria-hidden="true">0%</text><text x="172" y="179" text-anchor="middle" class="dial-end" aria-hidden="true">100%</text></svg><div class="dial-entry"><input id="affected-entry" type="text" inputmode="numeric" autocomplete="off" maxlength="4" value="35" aria-label="Type affected ticket percentage from 0 to 100"><span aria-hidden="true">%</span></div></div></div>
-<div class="field"><div class="field-head"><label for="markup">Average unexplained markup</label><input class="value-entry" id="markup-out" type="text" inputmode="numeric" autocomplete="off" aria-label="Average unexplained markup in Canadian dollars, 5 to 250" value="$75"></div><input id="markup" type="range" min="5" max="250" step="1" data-slider-step="5" value="75"><div class="ends"><span>$5</span><span>$250</span></div></div>
+<div class="field"><div class="field-head"><label for="tickets">Annual air ticket volume</label><input class="value-entry" id="tickets-out" type="text" inputmode="numeric" autocomplete="off" aria-label="Annual air ticket volume, 500 to 25,000" value="500"></div><div class="range-controls"><button type="button" id="tickets-minus" aria-label="Decrease annual ticket volume">−</button><div class="range-center"><input id="tickets" type="range" min="500" max="25000" step="1" data-slider-step="500" value="500"><div class="ends"><span>500</span><span>25,000</span></div></div><button type="button" id="tickets-plus" aria-label="Increase annual ticket volume">+</button></div></div>
+<div class="field dial-field"><div class="dial-description"><div class="field-head" id="affected-label">Percentage of affected tickets</div><p class="dial-instruction">Drag the teal marker or tap the arc.</p><div class="dial-buttons"><button type="button" id="dial-minus" aria-label="Decrease affected ticket percentage">−</button><button type="button" id="dial-plus" aria-label="Increase affected ticket percentage">+</button></div></div><div class="dial-wrap"><input id="affected" type="hidden" value="35"><svg id="comet-dial" viewBox="0 0 200 200" role="slider" tabindex="0" aria-labelledby="affected-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="35" aria-valuetext="35 percent"><path id="dial-track" class="dial-track"/><path id="dial-lit" class="dial-lit"/><g id="dial-comet" class="dial-comet"></g><circle id="dial-head" r="8"/><text x="100" y="111" text-anchor="middle" class="dial-number print-percent" id="affected-out" aria-hidden="true">35%</text><text x="28" y="179" text-anchor="middle" class="dial-end" aria-hidden="true">0%</text><text x="172" y="179" text-anchor="middle" class="dial-end" aria-hidden="true">100%</text></svg><div class="dial-entry"><input id="affected-entry" type="text" inputmode="numeric" autocomplete="off" maxlength="4" value="35" aria-label="Type affected ticket percentage from 0 to 100"><span aria-hidden="true">%</span></div></div></div>
+<div class="field"><div class="field-head"><label for="markup">Average unexplained markup</label><input class="value-entry" id="markup-out" type="text" inputmode="numeric" autocomplete="off" aria-label="Average unexplained markup in Canadian dollars, 5 to 250" value="$75"></div><div class="range-controls"><button type="button" id="markup-minus" aria-label="Decrease average markup">−</button><div class="range-center"><input id="markup" type="range" min="5" max="250" step="1" data-slider-step="5" value="75"><div class="ends"><span>$5</span><span>$250</span></div></div><button type="button" id="markup-plus" aria-label="Increase average markup">+</button></div></div>
 <fieldset><legend>Audit lookback period</legend><div class="years"><label><input type="radio" name="years" value="1"><span>1 year</span></label><label><input type="radio" name="years" value="2"><span>2 years</span></label><label><input type="radio" name="years" value="3" checked><span>3 years</span></label><label><input type="radio" name="years" value="5"><span>5 years</span></label></div></fieldset>
 <div class="actions"><button type="button" class="primary" id="copy">Copy summary</button><button type="button" id="print">Print / Save PDF</button><button type="button" id="reset">Reset</button></div><p class="status" id="status" role="status"></p>
 </section>
@@ -137,6 +145,33 @@ function bindValueEntry(id,format){
  slider.addEventListener('keydown',e=>{const n=Number(slider.value);let next;switch(e.key){case 'ArrowLeft':case 'ArrowDown':next=n-step;break;case 'ArrowRight':case 'ArrowUp':next=n+step;break;case 'PageUp':next=n+step*10;break;case 'PageDown':next=n-step*10;break;case 'Home':next=min;break;case 'End':next=max;break;default:return;}e.preventDefault();commit(next);});
 }
 bindValueEntry('tickets',n=>count.format(n));bindValueEntry('markup',money);
+// Same hold delay and acceleration profile as the Comet Dial, scaled to each range.
+(function bindRangeButtons(){
+ let hold=null,delay=0,repeat=0;
+ function stop(){clearTimeout(delay);clearInterval(repeat);delay=repeat=0;if(hold)hold.row.removeAttribute('data-holding');hold=null;}
+ for(const id of ['tickets','markup']){
+   const slider=$(id),field=$(id+'-out'),min=Number(slider.min),max=Number(slider.max),step=Number(slider.dataset.sliderStep),row=slider.closest('.range-controls');
+   const adjust=(delta,steps=1)=>{const n=Math.max(min,Math.min(max,Number(slider.value)+delta*step*steps));slider.value=String(n);$('status').textContent='';update();return n;};
+   for(const [suffix,delta] of [['minus',-1],['plus',1]]){
+     const button=$(id+'-'+suffix);let suppressClick=false;
+     button.addEventListener('pointerdown',e=>{
+       if(e.button!==0||hold)return;
+       field.blur();suppressClick=true;hold={id:e.pointerId,row};row.setAttribute('data-holding','');button.setPointerCapture(e.pointerId);
+       const n=adjust(delta);if((delta<0&&n===min)||(delta>0&&n===max)){stop();return;}
+       delay=setTimeout(()=>{const started=performance.now();let previous=started,carry=0;
+         repeat=setInterval(()=>{if(!hold)return;const now=performance.now(),elapsed=Math.min(100,now-previous);previous=now;
+           const rate=Math.min(55,22+(now-started)*.04)/100*(max-min)/step;
+           carry+=elapsed*rate/1000;const steps=Math.floor(carry);
+           if(steps){carry-=steps;const n=adjust(delta,steps);if((delta<0&&n===min)||(delta>0&&n===max))stop();}
+         },20);
+       },180);
+     });
+     for(const name of ['pointerup','pointercancel','lostpointercapture'])button.addEventListener(name,e=>{if(hold&&hold.id===e.pointerId)stop();});
+     button.addEventListener('click',e=>{if(e.detail!==0&&suppressClick){suppressClick=false;return;}suppressClick=false;field.blur();adjust(delta);});
+   }
+ }
+ window.addEventListener('blur',stop);document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});$('reset').addEventListener('click',stop);
+})();
 document.querySelectorAll('input[name="years"]').forEach(el=>el.addEventListener('change',()=>{$('status').textContent='';update();}));
 $('reset').addEventListener('click',()=>{$('tickets').value=500;$('affected').value=35;$('markup').value=75;document.querySelector('input[name="years"][value="3"]').checked=true;update();$('status').textContent='Assumptions reset.';});
 $('print').addEventListener('click',()=>window.print());
