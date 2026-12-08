@@ -142,6 +142,25 @@ input[type=range]:active{--control-color:var(--teal-active)}
 .scenario-card .note{margin-top:14px}
 @media(max-width:480px){.view-switch{align-items:flex-start;flex-direction:column;gap:5px}.view-options{width:100%}.view-options button{flex:1;padding:8px 6px}.scenario-shared{gap:10px}.scenario-spread{align-items:flex-start;flex-direction:column}.heat-table{min-width:560px}}
 @media print{.view-switch,.scenario-actions{display:none!important}.heat-scroll,.scenario-table-scroll{overflow:visible}.heat-table,.scenario-table{min-width:0}.heat-table td{font-size:.7rem;padding:6px 2px;print-color-adjust:exact;-webkit-print-color-adjust:exact}.scenario-table th,.scenario-table td{padding:5px}.scenario-spread{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+
+/* Scenario ticket widget uses the same controls, typography and interaction as the single view. */
+.scenario-shared{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:start;gap:24px}
+.sc-ticket-head{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:38px}
+.sc-ticket-head label{margin:0;color:var(--ink);font-size:.91rem}
+.scenario-shared .sc-ticket-value{width:116px;max-width:45%;text-align:center;border:0;padding:0;background:transparent;color:var(--teal);font-size:26.4px;font-weight:650;line-height:1.2;letter-spacing:-.99px;cursor:text}
+.scenario-shared .range-center input[type=range]{appearance:none;-webkit-appearance:none;border:0;border-radius:0;padding:0;height:22px;background:transparent}
+.heat-toolbar{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.restore-button{border:1px solid var(--amber);background:var(--amber);color:white;white-space:nowrap;font-weight:700;padding:11px 15px}
+.restore-button:disabled{background:#fff8e9;color:#765720;border-color:#ecd9b1;cursor:default}
+.explore-status{font-size:.8rem;color:var(--muted);margin:0 0 10px}
+.heat-table td{padding:0;white-space:normal}
+.heat-button{border:0;background:transparent;color:inherit;border-radius:5px;font:inherit;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:54px;padding:9px 4px;width:100%;white-space:nowrap}
+.heat-button:hover{filter:none;box-shadow:inset 0 0 0 2px var(--navy)}
+.heat-button:focus-visible{outline:3px solid var(--navy);outline-offset:-3px}
+.heat-table td.base-cell{outline:2px solid var(--navy);outline-offset:-2px;box-shadow:inset 0 0 0 4px white}
+.heat-legend{gap:4px}.legend-base{font-weight:700;color:#765720;margin:0 5px}.heat-disclaimer{font-size:.75rem;margin-top:6px}
+@media(max-width:650px){.scenario-shared{grid-template-columns:1fr;gap:12px}.heat-toolbar{flex-wrap:wrap}.restore-button{width:100%}}
+@media print{.restore-button{display:none}.heat-button{min-height:0;padding:4px 1px}.scenario-shared .range-controls{display:none}}
 </style>
 </head>
 <body>
@@ -160,7 +179,7 @@ input[type=range]:active{--control-color:var(--teal-active)}
 </div>
 <section class="card scenario-card" id="scenario-view" aria-labelledby="scenario-title" hidden>
 <h2 id="scenario-title">Financial exposure — Scenario comparison</h2><p class="sub">Hypothetical scenarios · Shared annual ticket volume and lookback · CAD</p>
-<div class="scenario-shared"><div><label for="sc-tickets">Annual air ticket volume</label><input type="number" inputmode="numeric" id="sc-tickets" min="50" max="25000" step="1" value="500"></div><div><label for="sc-years">Audit lookback period</label><select id="sc-years"><option value="1">1 year</option><option value="2">2 years</option><option value="3" selected>3 years</option><option value="5">5 years</option></select></div></div>
+<div class="scenario-shared"><div class="sc-ticket-control"><div class="sc-ticket-head"><label for="sc-ticket-slider">Annual air ticket volume</label><input class="sc-ticket-value" id="sc-ticket-slider-out" type="text" inputmode="numeric" autocomplete="off" aria-label="Annual ticket volume, 50 to 25,000" value="500"></div><div class="range-controls"><button type="button" id="sc-ticket-slider-minus" aria-label="Decrease annual ticket volume">−</button><div class="range-center"><input id="sc-ticket-slider" type="range" min="50" max="25000" step="1" data-slider-step="10" value="500"><div class="ends"><span>50</span><span>25,000</span></div></div><button type="button" id="sc-ticket-slider-plus" aria-label="Increase annual ticket volume">+</button></div></div><div><label for="sc-years">Audit lookback period</label><select id="sc-years"><option value="1">1 year</option><option value="2">2 years</option><option value="3" selected>3 years</option><option value="5">5 years</option></select></div></div>
 <div class="scenario-table-scroll" tabindex="0" role="region" aria-label="Scenario comparison table"><table class="scenario-table"><thead><tr><th scope="col">Assumption</th><th scope="col">Conservative</th><th scope="col">Base case</th><th scope="col">Aggressive</th></tr></thead><tbody>
 <tr><th scope="row">Affected tickets (%)</th><td><input type="number" inputmode="numeric" min="0" max="100" step="1" id="sc-low-rate" aria-label="Conservative affected ticket percentage"></td><td><input type="number" inputmode="numeric" min="0" max="100" step="1" id="sc-base-rate" aria-label="Base case affected ticket percentage"></td><td><input type="number" inputmode="numeric" min="0" max="100" step="1" id="sc-high-rate" aria-label="Aggressive affected ticket percentage"></td></tr>
 <tr><th scope="row">Average markup ($)</th><td><input type="number" inputmode="numeric" min="5" max="250" step="1" id="sc-low-markup" aria-label="Conservative average markup in CAD"></td><td><input type="number" inputmode="numeric" min="5" max="250" step="1" id="sc-base-markup" aria-label="Base case average markup in CAD"></td><td><input type="number" inputmode="numeric" min="5" max="250" step="1" id="sc-high-markup" aria-label="Aggressive average markup in CAD"></td></tr>
@@ -168,9 +187,9 @@ input[type=range]:active{--control-color:var(--teal-active)}
 <tr><th scope="row">Annual exposure</th><td id="sc-low-annual" class="scenario-amount"></td><td id="sc-base-annual" class="scenario-amount"></td><td id="sc-high-annual" class="scenario-amount"></td></tr>
 <tr><th scope="row">Cumulative exposure</th><td id="sc-low-total" class="scenario-amount scenario-total"></td><td id="sc-base-total" class="scenario-amount scenario-total"></td><td id="sc-high-total" class="scenario-amount scenario-total"></td></tr></tbody></table></div>
 <div class="scenario-spread" aria-live="polite" aria-atomic="true"><div><small>Financial exposure spread</small><strong id="sc-spread">$0</strong><p>Highest minus lowest cumulative scenario</p></div><div><small>Aggressive vs. conservative</small><strong id="sc-ratio">—</strong><p>Exposure multiple</p></div></div>
-<h3 class="heat-heading">Sensitivity analysis</h3><p class="heat-description">Cumulative exposure at selected combinations of affected-ticket percentage and average markup. The outlined Base cell represents your current assumptions.</p>
+<div class="heat-toolbar"><div><h3 class="heat-heading">Sensitivity analysis</h3><p class="heat-description">Select any cell to adopt its assumptions as the Base case. Gold indicates exposure at or above Base, not a verified loss.</p></div><button type="button" id="sc-restore" class="restore-button" disabled>↶ Reset to original Base</button></div><p id="sc-explore-status" class="explore-status" role="status">Select a cell to explore. Your original assumptions will be preserved.</p>
 <div class="heat-scroll" tabindex="0" role="region" aria-label="Sensitivity matrix, scroll horizontally if needed"><table class="heat-table" id="sc-heat"><caption id="sc-heat-caption"></caption><thead></thead><tbody></tbody></table></div>
-<div class="heat-legend" aria-label="Heatmap scale, lower to higher exposure"><span>Lower exposure</span><span class="heat-swatch" style="background:#EFF8F7" aria-hidden="true"></span><span class="heat-swatch" style="background:#C8E8E4" aria-hidden="true"></span><span class="heat-swatch" style="background:#84C9C3" aria-hidden="true"></span><span class="heat-swatch" style="background:#006B67" aria-hidden="true"></span><span class="heat-swatch" style="background:#004744" aria-hidden="true"></span><span>Higher exposure</span></div>
+<div class="heat-legend" aria-label="Exposure relative to Base case"><span>Below Base</span><span class="heat-swatch" style="background:#EFF8F7" aria-hidden="true"></span><span class="heat-swatch" style="background:#DCEFEA" aria-hidden="true"></span><span class="heat-swatch" style="background:#C7E5DD" aria-hidden="true"></span><span class="heat-swatch" style="background:#E3E8D4" aria-hidden="true"></span><span class="heat-swatch" style="background:#F7ECD0" aria-hidden="true"></span><span class="legend-base">Base</span><span class="heat-swatch" style="background:#F4DDA5" aria-hidden="true"></span><span class="heat-swatch" style="background:#EFCB82" aria-hidden="true"></span><span class="heat-swatch" style="background:#E5B65F" aria-hidden="true"></span><span class="heat-swatch" style="background:#D8A346" aria-hidden="true"></span><span>Above Base</span></div><p class="heat-description heat-disclaimer">Lower exposure does not indicate acceptable or authorized markups.</p>
 <div class="scenario-actions"><button type="button" id="sc-reset">Reset scenario alternatives</button><button type="button" id="sc-print">Print / Save PDF</button></div>
 <p class="note">Conservative and aggressive assumptions are initially extrapolated from the Base case (−20/+25 percentage points and −$50/+$50 markup), constrained to the permitted ranges. Editing an alternative changes its offset from the Base case. These are illustrative estimates, not probabilities, confidence intervals or confirmed recoverable damages.</p>
 </section>
@@ -188,27 +207,27 @@ function getInputs(){return {tickets:Number($('tickets').value),affected:Number(
 function update(){for(const id of ['tickets','markup']){const el=$(id);el.style.setProperty('--range-fill',((Number(el.value)-Number(el.min))/(Number(el.max)-Number(el.min))*100)+'%');}const {tickets,affected,markup,years}=getInputs();const r=calculate(tickets,affected,markup,years);if(document.activeElement!==$('tickets-out'))$('tickets-out').value=count.format(tickets);$('affected-out').textContent=affected+'%';if(document.activeElement!==$('markup-out'))$('markup-out').value=money(markup);$('tickets').setAttribute('aria-valuetext',count.format(tickets)+' tickets');$('affected').setAttribute('aria-valuetext',affected+' percent');$('markup').setAttribute('aria-valuetext',money(markup)+' Canadian dollars');$('affected-tickets').textContent=count.format(r.affectedTickets);$('annual').textContent=money(r.annual);$('cumulative').textContent=money(r.cumulative);$('period').textContent=years+'-year audit lookback · CAD';const bars=$('bars');bars.replaceChildren();for(let i=1;i<=years;i++){const row=document.createElement('div');row.className='bar-row';const label=document.createElement('span');label.textContent='Year '+i;const track=document.createElement('div');track.className='track';track.setAttribute('aria-hidden','true');const bar=document.createElement('div');bar.className='bar';bar.style.width=(r.cumulative===0?0:i/years*100)+'%';track.append(bar);const value=document.createElement('span');value.className='bar-value';value.textContent=money(r.annual*i);row.append(label,track,value);bars.append(row);}if(!$('scenario-view').hidden)renderScenarios();return r;}
 for(const id of ['tickets','affected','markup'])$(id).addEventListener('input',()=>{$('status').textContent='';update();});
 function parseWhole(raw){const cleaned=raw.trim().replace(/[$,\s]/g,'');return /^\d+$/.test(cleaned)?Number(cleaned):null;}
-function bindValueEntry(id,format){
+function bindValueEntry(id,format,canonical=id){
  const slider=$(id),field=$(id+'-out'),min=Number(slider.min),max=Number(slider.max),step=Number(slider.dataset.sliderStep);
  const bound=n=>Math.min(max,Math.max(min,n));
  let previous=Number(slider.value);
- function commit(n){slider.value=String(bound(n));$('status').textContent='';update();}
+ function commit(n){slider.value=String(bound(n));$(canonical).value=slider.value;$('status').textContent='';update();}
  field.addEventListener('focus',()=>{previous=Number(slider.value);field.value=String(previous);field.select();});
  field.addEventListener('input',()=>{const n=parseWhole(field.value);if(n!==null&&n>=min&&n<=max)commit(n);});
  field.addEventListener('blur',()=>{const n=parseWhole(field.value);if(n!==null)commit(n);field.value=format(Number(slider.value));});
  field.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();field.blur();}else if(e.key==='Escape'){e.preventDefault();field.value=String(previous);field.blur();}});
  // Keep the original coarse slider increments for dragging and keyboard input.
- slider.addEventListener('input',()=>{const n=Number(slider.value);slider.value=String(bound(min+Math.round((n-min)/step)*step));update();});
+ slider.addEventListener('input',()=>{const n=Number(slider.value);commit(min+Math.round((n-min)/step)*step);});
  slider.addEventListener('keydown',e=>{const n=Number(slider.value);let next;switch(e.key){case 'ArrowLeft':case 'ArrowDown':next=n-step;break;case 'ArrowRight':case 'ArrowUp':next=n+step;break;case 'PageUp':next=n+step*10;break;case 'PageDown':next=n-step*10;break;case 'Home':next=min;break;case 'End':next=max;break;default:return;}e.preventDefault();commit(next);});
 }
-bindValueEntry('tickets',n=>count.format(n));bindValueEntry('markup',money);
+bindValueEntry('tickets',n=>count.format(n));bindValueEntry('markup',money);bindValueEntry('sc-ticket-slider',n=>count.format(n),'tickets');
 // Same hold delay and acceleration profile as the Comet Dial, scaled to each range.
 (function bindRangeButtons(){
  let hold=null,delay=0,repeat=0;
  function stop(){clearTimeout(delay);clearInterval(repeat);delay=repeat=0;if(hold)hold.row.removeAttribute('data-holding');hold=null;}
- for(const id of ['tickets','markup']){
+ for(const id of ['tickets','markup','sc-ticket-slider']){
    const slider=$(id),field=$(id+'-out'),min=Number(slider.min),max=Number(slider.max),step=Number(slider.dataset.sliderStep),row=slider.closest('.range-controls');
-   const adjust=(delta,steps=1)=>{const n=Math.max(min,Math.min(max,Number(slider.value)+delta*step*steps));slider.value=String(n);$('status').textContent='';update();return n;};
+   const adjust=(delta,steps=1)=>{const n=Math.max(min,Math.min(max,Number(slider.value)+delta*step*steps));slider.value=String(n);if(id==='sc-ticket-slider')$('tickets').value=slider.value;$('status').textContent='';update();return n;};
    for(const [suffix,delta] of [['minus',-1],['plus',1]]){
      const button=$(id+'-'+suffix);let suppressClick=false;
      button.addEventListener('pointerdown',e=>{
@@ -298,7 +317,13 @@ $('copy').addEventListener('click',async()=>{const {tickets,affected,markup,year
 })();
 const scenarioDefaults={lowRate:-20,highRate:25,lowMarkup:-50,highMarkup:50};
 let scenarioOffsets={...scenarioDefaults};
-const heatPalette=[["#EFF8F7","#142342"],["#C8E8E4","#142342"],["#84C9C3","#142342"],["#006B67","#FFFFFF"],["#004744","#FFFFFF"]];
+const heatPalette=["#EFF8F7","#DCEFEA","#C7E5DD","#E3E8D4","#F7ECD0","#F4DDA5","#EFCB82","#E5B65F","#D8A346"];
+let exploration=null,heatSignature='';
+function heatBand(value,base,maximum){
+ if(value===base)return 5;
+ if(value<base)return Math.min(4,Math.floor(5*value/base));
+ return Math.min(8,5+Math.ceil(3*(value-base)/Math.max(1,maximum-base)));
+}
 const boundScenario=(n,min,max)=>Math.min(max,Math.max(min,Math.round(n)));
 function deriveScenarios(base,offsets){
  return [
@@ -310,7 +335,7 @@ function deriveScenarios(base,offsets){
 function renderScenarios(){
  const base=getInputs(),scenarios=deriveScenarios(base,scenarioOffsets);
  const write=(id,value)=>{const el=$(id);if(document.activeElement!==el)el.value=String(value);};
- write('sc-tickets',base.tickets);write('sc-years',base.years);
+ const scSlider=$('sc-ticket-slider');scSlider.value=String(base.tickets);scSlider.style.setProperty('--range-fill',((base.tickets-50)/24950*100)+'%');scSlider.setAttribute('aria-valuetext',count.format(base.tickets)+' tickets');write('sc-ticket-slider-out',count.format(base.tickets));write('sc-years',base.years);
  for(const x of scenarios){
    const p='sc-'+x.key+'-';write(p+'rate',x.rate);write(p+'markup',x.markup);
    $(p+'rate').min=x.key==='high'?base.affected:0;$(p+'rate').max=x.key==='low'?base.affected:100;
@@ -321,16 +346,30 @@ function renderScenarios(){
  $('sc-spread').textContent=money(Math.max(...scenarios.map(x=>x.cumulative))-Math.min(...scenarios.map(x=>x.cumulative)));
  $('sc-ratio').textContent=low.cumulative>0?(high.cumulative/low.cumulative).toFixed(1)+'×':'N/A';
  const unique=a=>[...new Set(a)].sort((a,b)=>a-b);
- const rates=unique([0,low.rate,base.affected,high.rate,100]),markups=unique([5,low.markup,base.markup,high.markup,250]);
+ const rates=unique(exploration?[...exploration.rates,base.affected]:[0,low.rate,base.affected,high.rate,100]),markups=unique(exploration?[...exploration.markups,base.markup]:[5,low.markup,base.markup,high.markup,250]);
  const top=calculate(base.tickets,100,250,base.years).cumulative;
- const table=$('sc-heat'),thead=table.tHead,tbody=table.tBodies[0];thead.replaceChildren();tbody.replaceChildren();
+ const table=$('sc-heat'),thead=table.tHead,tbody=table.tBodies[0];
+ $('sc-restore').disabled=!exploration;
+ $('sc-explore-status').textContent=exploration?'Exploring: '+base.affected+'% / '+money(base.markup)+' · Original Base: '+exploration.base.affected+'% / '+money(exploration.base.markup)+'. Reset restores all original assumptions.':'Select a cell to explore. Your original assumptions will be preserved.';
+ const signature=JSON.stringify([base,rates,markups,!!exploration]);if(signature===heatSignature)return;heatSignature=signature;
+ thead.replaceChildren();tbody.replaceChildren();
  $('sc-heat-caption').textContent=count.format(base.tickets)+' tickets/year · '+base.years+'-year cumulative exposure (CAD)';
  function header(text,scope){const th=document.createElement('th');th.scope=scope;th.textContent=text;return th;}
  const hr=thead.insertRow();hr.append(header('Affected % / markup','col'));for(const m of markups)hr.append(header(money(m),'col'));
  for(const rate of rates){const row=tbody.insertRow();row.append(header(rate+'%','row'));
-   for(const m of markups){const cell=row.insertCell(),v=calculate(base.tickets,rate,m,base.years).cumulative,idx=Math.min(4,Math.floor(5*v/top)),[bg,fg]=heatPalette[idx];
-     cell.style.backgroundColor=bg;cell.style.color=fg;cell.textContent=money(v);
-     if(rate===base.affected&&m===base.markup){cell.classList.add('base-cell');const marker=document.createElement('span');marker.className='heat-base-marker';marker.textContent='BASE';cell.append(marker);}
+   for(const m of markups){const cell=row.insertCell(),v=calculate(base.tickets,rate,m,base.years).cumulative,idx=heatBand(v,scenarios[1].cumulative,top);
+     cell.style.backgroundColor=heatPalette[idx];cell.style.color='#142342';
+     const button=document.createElement('button');button.type='button';button.className='heat-button';button.dataset.rate=rate;button.dataset.markup=m;button.textContent=money(v);
+     const isBase=rate===base.affected&&m===base.markup;
+     button.setAttribute('aria-label',rate+' percent affected, '+money(m)+' markup, '+money(v)+' cumulative exposure'+(isBase?', current Base case':', select as Base case'));
+     button.setAttribute('aria-pressed',String(isBase));cell.append(button);
+     if(isBase){cell.classList.add('base-cell');const marker=document.createElement('span');marker.className='heat-base-marker';marker.textContent='BASE';button.append(marker);}
+     button.addEventListener('click',()=>{
+       if(isBase)return;
+       if(!exploration)exploration={base:{...getInputs()},offsets:{...scenarioOffsets},rates:[...rates],markups:[...markups]};
+       $('affected').value=String(rate);$('markup').value=String(m);$('affected').dispatchEvent(new Event('input',{bubbles:true}));
+       const next=table.querySelector('button[data-rate="'+rate+'"][data-markup="'+m+'"]');if(next)next.focus({preventScroll:true});
+     });
    }
  }
 }
@@ -347,7 +386,6 @@ function bindScenarioNumber(id,limits,apply){
  el.addEventListener('blur',()=>{const n=el.valueAsNumber,[lo,hi]=limits();if(Number.isFinite(n))apply(boundScenario(n,lo,hi));renderScenarios();});
  el.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();el.blur();}else if(e.key==='Escape'){e.preventDefault();el.value=initial;el.blur();}});
 }
-bindScenarioNumber('sc-tickets',()=>[50,25000],n=>setShared('tickets',n));
 bindScenarioNumber('sc-base-rate',()=>[0,100],n=>setShared('affected',n));
 bindScenarioNumber('sc-base-markup',()=>[5,250],n=>setShared('markup',n));
 for(const side of ['low','high']){
@@ -363,6 +401,16 @@ function showScenario(compare){
 }
 $('view-single').addEventListener('click',()=>showScenario(false));$('view-compare').addEventListener('click',()=>showScenario(true));
 $('sc-reset').addEventListener('click',()=>{scenarioOffsets={...scenarioDefaults};renderScenarios();});
+$('sc-restore').addEventListener('click',()=>{
+ if(!exploration)return;
+ const snapshot=exploration;exploration=null;scenarioOffsets={...snapshot.offsets};
+ $('tickets').value=String(snapshot.base.tickets);$('markup').value=String(snapshot.base.markup);$('affected').value=String(snapshot.base.affected);
+ document.querySelector('input[name="years"][value="'+snapshot.base.years+'"]').checked=true;
+ $('affected').dispatchEvent(new Event('input',{bubbles:true}));
+ $('sc-explore-status').textContent='Original assumptions restored.';
+ $('sc-heat').querySelector('button[aria-pressed="true"]')?.focus({preventScroll:true});
+});
+$('reset').addEventListener('click',()=>{exploration=null;scenarioOffsets={...scenarioDefaults};});
 $('sc-print').addEventListener('click',()=>window.print());
 update();
 </script>
